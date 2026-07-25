@@ -1,0 +1,134 @@
+﻿@model SmartParking.Models.ParkingSlot
+
+@{
+    ViewData["Title"] = "Sửa vị trí đỗ xe";
+}
+
+<div class="card shadow">
+
+    <div class="card-header bg-warning text-dark">
+
+        <h3 class="mb-0">
+
+            <i class="bi bi-pencil-square"></i>
+
+            Sửa vị trí đỗ xe
+
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <form asp-action="Edit">
+
+            <input type="hidden" asp-for="SlotId" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="alert alert-danger">
+            </div>
+
+            <div class="mb-3">
+
+                <label asp-for="SlotName"
+                       class="form-label fw-bold">
+
+                    <i class="bi bi-geo-alt-fill"></i>
+
+                    Tên vị trí
+
+                </label>
+
+                <input asp-for="SlotName"
+                       class="form-control"
+                       placeholder="Nhập tên vị trí..." />
+
+                <span asp-validation-for="SlotName"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label asp-for="Status"
+                       class="form-label fw-bold">
+
+                    <i class="bi bi-info-circle-fill"></i>
+
+                    Trạng thái
+
+                </label>
+
+                <select asp-for="Status"
+                        class="form-select">
+
+                    <option value="Available">
+                        Còn trống
+                    </option>
+
+                    <option value="Reserved">
+                        Đã đặt
+                    </option>
+
+                    <option value="Occupied">
+                        Đang sử dụng
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label asp-for="ParkingLotId"
+                       class="form-label fw-bold">
+
+                    <i class="bi bi-building"></i>
+
+                    Bãi đỗ xe
+
+                </label>
+
+                <select asp-for="ParkingLotId"
+                        asp-items="ViewBag.ParkingLots"
+                        class="form-select">
+                </select>
+
+            </div>
+
+            <div class="d-flex gap-2">
+
+                <button type="submit"
+                        class="btn btn-warning">
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    Cập nhật
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+
+                    <i class="bi bi-arrow-left"></i>
+
+                    Quay lại
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

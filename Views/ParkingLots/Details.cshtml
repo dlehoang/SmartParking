@@ -1,0 +1,136 @@
+﻿@using Microsoft.AspNetCore.Http
+@model SmartParking.Models.ParkingLot
+
+@{
+    ViewData["Title"] = "Chi tiết bãi đỗ xe";
+}
+
+<div class="card shadow">
+
+    <div class="card-header bg-info text-white">
+
+        <h3 class="mb-0">
+
+            <i class="bi bi-info-circle-fill"></i>
+
+            Chi tiết bãi đỗ xe
+
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <div class="text-center mb-4">
+
+                <img src="~/@Model.ImageUrl"
+                     asp-append-version="true"
+                     class="img-fluid rounded shadow"
+                     style="max-height:350px; object-fit:cover;" />
+
+            </div>
+        }
+
+        <table class="table table-bordered align-middle">
+
+            <tr>
+
+                <th width="220">
+
+                    <i class="bi bi-building"></i>
+
+                    Tên bãi đỗ xe
+
+                </th>
+
+                <td>
+
+                    <strong>@Model.Name</strong>
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <th>
+
+                    <i class="bi bi-geo-alt-fill"></i>
+
+                    Địa chỉ
+
+                </th>
+
+                <td>
+
+                    @Model.Address
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <th>
+
+                    <i class="bi bi-cash-coin"></i>
+
+                    Giá theo giờ
+
+                </th>
+
+                <td>
+
+                    <span class="badge bg-success fs-6">
+
+                        @Model.PricePerHour.ToString("N0") VNĐ/giờ
+
+                    </span>
+
+                </td>
+
+            </tr>
+
+        </table>
+
+        <div class="mt-4">
+
+            @if (Context.Session.GetString("Role") == "Admin")
+            {
+                <a asp-action="Edit"
+                   asp-route-id="@Model.ParkingLotId"
+                   class="btn btn-warning">
+
+                    <i class="bi bi-pencil-square"></i>
+
+                    Sửa
+
+                </a>
+
+                <a asp-action="Delete"
+                   asp-route-id="@Model.ParkingLotId"
+                   class="btn btn-danger">
+
+                    <i class="bi bi-trash-fill"></i>
+
+                    Xóa
+
+                </a>
+            }
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+
+                <i class="bi bi-arrow-left"></i>
+
+                Quay lại
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

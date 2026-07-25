@@ -1,0 +1,276 @@
+﻿@model IEnumerable<SmartParking.Models.ParkingSlot>
+
+@{
+    ViewData["Title"] = "Đặt chỗ đỗ xe";
+    int stt = 1;
+}
+
+<div class="card shadow">
+
+    <div class="card-header bg-primary text-white">
+
+        <h3 class="mb-0">
+            <i class="bi bi-calendar-check-fill"></i>
+            Đặt chỗ đỗ xe
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="get" class="row g-3 mb-4">
+
+            <div class="col-md-5">
+
+                <input class="form-control"
+                       name="search"
+                       value="@ViewBag.Search"
+                       placeholder="🔍 Tìm theo vị trí đỗ xe..." />
+
+            </div>
+
+            <div class="col-md-3">
+
+                <select class="form-select" name="status">
+
+                    <option value="">-- Tất cả trạng thái --</option>
+
+                    @if (ViewBag.Status == "Available")
+                    {
+                        <option value="Available" selected>Còn trống</option>
+                    }
+                    else
+                    {
+                        <option value="Available">Còn trống</option>
+                    }
+
+                    @if (ViewBag.Status == "Reserved")
+                    {
+                        <option value="Reserved" selected>Đã đặt</option>
+                    }
+                    else
+                    {
+                        <option value="Reserved">Đã đặt</option>
+                    }
+
+                    @if (ViewBag.Status == "Occupied")
+                    {
+                        <option value="Occupied" selected>Đang sử dụng</option>
+                    }
+                    else
+                    {
+                        <option value="Occupied">Đang sử dụng</option>
+                    }
+
+                </select>
+
+            </div>
+
+            <div class="col-md-2">
+
+                <button class="btn btn-primary w-100">
+
+                    <i class="bi bi-search"></i>
+                    Tìm kiếm
+
+                </button>
+
+            </div>
+
+            <div class="col-md-2">
+
+                <a asp-action="Index"
+                   class="btn btn-secondary w-100">
+
+                    <i class="bi bi-arrow-clockwise"></i>
+                    Làm mới
+
+                </a>
+
+            </div>
+
+        </form>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show">
+
+                <i class="bi bi-check-circle-fill"></i>
+
+                @TempData["Success"]
+
+                <button class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show">
+
+                <i class="bi bi-exclamation-circle-fill"></i>
+
+                @TempData["Error"]
+
+                <button class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+        }
+
+        <div class="table-responsive">
+
+            <table class="table table-hover table-bordered align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th width="70" class="text-center">STT</th>
+
+                        <th width="140">Vị trí</th>
+
+                        <th>Bãi đỗ xe</th>
+
+                        <th width="180" class="text-center">Trạng thái</th>
+
+                        <th width="180" class="text-center">Thao tác</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+
+                                <td class="text-center">
+
+                                    @stt
+
+                                </td>
+
+                                <td>
+
+                                    <strong>@item.SlotName</strong>
+
+                                </td>
+
+                                <td>
+
+                                    @item.ParkingLot?.Name
+
+                                </td>
+
+                                <td class="text-center">
+
+                                    @if (item.Status == "Available")
+                                    {
+                                        <span class="badge bg-success">
+
+                                            <i class="bi bi-check-circle-fill"></i>
+
+                                            Còn trống
+
+                                        </span>
+                                    }
+                                    else if (item.Status == "Reserved")
+                                    {
+                                        <span class="badge bg-warning text-dark">
+
+                                            <i class="bi bi-clock-fill"></i>
+
+                                            Đã đặt
+
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">
+
+                                            <i class="bi bi-car-front-fill"></i>
+
+                                            Đang sử dụng
+
+                                        </span>
+                                    }
+
+                                </td>
+
+                                <td class="text-center">
+
+                                    @if (item.Status == "Available")
+                                    {
+                                        <a asp-action="Create"
+                                           asp-route-id="@item.SlotId"
+                                           class="btn btn-success btn-sm">
+
+                                            <i class="bi bi-plus-circle-fill"></i>
+
+                                            Đặt chỗ
+
+                                        </a>
+                                    }
+                                    else if (item.Status == "Reserved")
+                                    {
+                                        <button class="btn btn-warning btn-sm"
+                                                disabled>
+
+                                            <i class="bi bi-clock-fill"></i>
+
+                                            Đã được đặt
+
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button class="btn btn-danger btn-sm"
+                                                disabled>
+
+                                            <i class="bi bi-lock-fill"></i>
+
+                                            Đang sử dụng
+
+                                        </button>
+                                    }
+
+                                </td>
+
+                            </tr>
+
+                            stt++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+
+                            <td colspan="5" class="text-center text-muted py-4">
+
+                                <i class="bi bi-inbox fs-2"></i>
+
+                                <br />
+
+                                Không có vị trí đỗ xe nào.
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,65 @@
+﻿@model SmartParking.ViewModels.BookingViewModel
+
+<h2>Đặt chỗ</h2>
+
+<form asp-action="Create" method="post">
+
+    <input asp-for="SlotId" type="hidden" />
+
+    <div class="mb-3">
+
+        <label>Bãi xe</label>
+
+        <input class="form-control"
+               value="@Model.ParkingLotName"
+               readonly />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Slot</label>
+
+        <input class="form-control"
+               value="@Model.SlotName"
+               readonly />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Giá / giờ</label>
+
+        <input class="form-control"
+               value="@Model.PricePerHour"
+               readonly />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label asp-for="StartTime"></label>
+
+        <input asp-for="StartTime"
+               type="datetime-local"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label asp-for="EndTime"></label>
+
+        <input asp-for="EndTime"
+               type="datetime-local"
+               class="form-control" />
+
+    </div>
+
+    <button class="btn btn-primary">
+
+        Xác nhận đặt
+
+    </button>
+
+</form>

@@ -1,0 +1,142 @@
+﻿@model SmartParking.Models.ParkingSlot
+
+@{
+    ViewData["Title"] = "Chi tiết vị trí đỗ xe";
+}
+
+<div class="card shadow">
+
+    <div class="card-header bg-info text-white">
+
+        <h3 class="mb-0">
+
+            <i class="bi bi-info-circle-fill"></i>
+
+            Chi tiết vị trí đỗ xe
+
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered align-middle">
+
+            <tr>
+
+                <th width="220">
+
+                    <i class="bi bi-grid-3x3-gap-fill"></i>
+
+                    Tên vị trí
+
+                </th>
+
+                <td>
+
+                    <strong>@Model.SlotName</strong>
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <th>
+
+                    <i class="bi bi-building"></i>
+
+                    Bãi đỗ xe
+
+                </th>
+
+                <td>
+
+                    @Model.ParkingLot?.Name
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <th>
+
+                    <i class="bi bi-flag-fill"></i>
+
+                    Trạng thái
+
+                </th>
+
+                <td>
+
+                    @if (Model.Status == "Available")
+                    {
+                        <span class="badge bg-success">
+
+                            Còn trống
+
+                        </span>
+                    }
+                    else if (Model.Status == "Reserved")
+                    {
+                        <span class="badge bg-warning text-dark">
+
+                            Đã đặt
+
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">
+
+                            Đang sử dụng
+
+                        </span>
+                    }
+
+                </td>
+
+            </tr>
+
+        </table>
+
+        <div class="mt-4">
+
+            @if (Context.Session.GetString("Role") == "Admin")
+            {
+                <a asp-action="Edit"
+                   asp-route-id="@Model.SlotId"
+                   class="btn btn-warning">
+
+                    <i class="bi bi-pencil-square"></i>
+
+                    Sửa
+
+                </a>
+
+                <a asp-action="Delete"
+                   asp-route-id="@Model.SlotId"
+                   class="btn btn-danger">
+
+                    <i class="bi bi-trash-fill"></i>
+
+                    Xóa
+
+                </a>
+            }
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+
+                <i class="bi bi-arrow-left"></i>
+
+                Quay lại
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

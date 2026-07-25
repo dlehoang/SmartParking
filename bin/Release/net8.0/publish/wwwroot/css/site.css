@@ -1,0 +1,405 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/* ===========================
+        HERO BANNER
+=========================== */
+
+.hero {
+    position: relative;
+    height: 90vh;
+    background: url('/images/parking10.jpg') center center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+    .hero .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,.55);
+    }
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+}
+
+.hero h1 {
+    font-size: 70px;
+    font-weight: 700;
+    text-shadow: 3px 3px 10px black;
+}
+
+.hero h3 {
+    color: #FFD43B;
+    min-height: 50px;
+}
+
+.hero p {
+    font-size: 22px;
+    margin-bottom: 35px;
+}
+
+/* ===========================
+        BUTTON
+=========================== */
+
+.btn-lg {
+    padding: 14px 35px;
+    transition: .3s;
+}
+
+    .btn-lg:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0,0,0,.3);
+    }
+
+/* ===========================
+        CAROUSEL
+=========================== */
+
+.carousel {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.carousel-img {
+    height: 520px;
+    object-fit: cover;
+}
+
+/* ===========================
+        FEATURE CARD
+=========================== */
+
+.feature-card {
+    border: none;
+    transition: .35s;
+    border-radius: 18px;
+}
+
+    .feature-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 18px 35px rgba(0,0,0,.2);
+    }
+
+    .feature-card i {
+        transition: .4s;
+    }
+
+    .feature-card:hover i {
+        transform: scale(1.25) rotate(8deg);
+    }
+
+/* ===========================
+        ABOUT
+=========================== */
+
+.list-group-item {
+    border: none;
+    padding: 15px;
+    font-size: 18px;
+}
+
+.about-img {
+    border-radius: 15px;
+}
+
+/* ===========================
+      ANIMATION
+=========================== */
+
+.fadeUp {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: 1s;
+}
+
+    .fadeUp.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+/* ===========================
+      NAVBAR
+=========================== */
+
+.navbar {
+    transition: .4s;
+}
+
+.navbar-brand {
+    font-size: 28px;
+}
+
+.nav-link {
+    transition: .3s;
+}
+
+    .nav-link:hover {
+        color: #FFD43B !important;
+    }
+
+/* ===========================
+      BODY
+=========================== */
+
+body {
+    background: #f5f7fa;
+}
+
+/* ===========================
+        CARD
+=========================== */
+
+.card {
+    border-radius: 18px;
+}
+
+/* ===========================
+        IMAGE
+=========================== */
+
+img {
+    transition: .4s;
+}
+
+    img:hover {
+        transform: scale(1.03);
+    }
+
+/* ===========================
+      RESPONSIVE
+=========================== */
+
+@media(max-width:992px) {
+
+    .hero {
+        height: 70vh;
+    }
+
+        .hero h1 {
+            font-size: 48px;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+    .carousel-img {
+        height: 300px;
+    }
+}
+/* ===========================
+        HERO BANNER
+=========================== */
+
+.hero {
+    position: relative;
+    height: 90vh;
+    background: url('/images/parking10.jpg') center center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+    .hero .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,.55);
+    }
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+}
+
+.hero h1 {
+    font-size: 70px;
+    font-weight: 700;
+    text-shadow: 3px 3px 10px black;
+}
+
+.hero h3 {
+    color: #FFD43B;
+    min-height: 50px;
+}
+
+.hero p {
+    font-size: 22px;
+    margin-bottom: 35px;
+}
+
+/* ===========================
+        BUTTON
+=========================== */
+
+.btn-lg {
+    padding: 14px 35px;
+    transition: .3s;
+}
+
+    .btn-lg:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0,0,0,.3);
+    }
+
+/* ===========================
+        CAROUSEL
+=========================== */
+
+.carousel {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.carousel-img {
+    height: 520px;
+    object-fit: cover;
+}
+
+/* ===========================
+        FEATURE CARD
+=========================== */
+
+.feature-card {
+    border: none;
+    transition: .35s;
+    border-radius: 18px;
+}
+
+    .feature-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 18px 35px rgba(0,0,0,.2);
+    }
+
+    .feature-card i {
+        transition: .4s;
+    }
+
+    .feature-card:hover i {
+        transform: scale(1.25) rotate(8deg);
+    }
+
+/* ===========================
+        ABOUT
+=========================== */
+
+.list-group-item {
+    border: none;
+    padding: 15px;
+    font-size: 18px;
+}
+
+.about-img {
+    border-radius: 15px;
+}
+
+/* ===========================
+      ANIMATION
+=========================== */
+
+.fadeUp {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: 1s;
+}
+
+    .fadeUp.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+/* ===========================
+      NAVBAR
+=========================== */
+
+.navbar {
+    transition: .4s;
+}
+
+.navbar-brand {
+    font-size: 28px;
+}
+
+.nav-link {
+    transition: .3s;
+}
+
+    .nav-link:hover {
+        color: #FFD43B !important;
+    }
+
+/* ===========================
+      BODY
+=========================== */
+
+body {
+    background: #f5f7fa;
+}
+
+/* ===========================
+        CARD
+=========================== */
+
+.card {
+    border-radius: 18px;
+}
+
+/* ===========================
+        IMAGE
+=========================== */
+
+img {
+    transition: .4s;
+}
+
+    img:hover {
+        transform: scale(1.03);
+    }
+
+/* ===========================
+      RESPONSIVE
+=========================== */
+
+@media(max-width:992px) {
+
+    .hero {
+        height: 70vh;
+    }
+
+        .hero h1 {
+            font-size: 48px;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+    .carousel-img {
+        height: 300px;
+    }
+}

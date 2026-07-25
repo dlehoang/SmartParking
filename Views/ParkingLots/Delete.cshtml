@@ -1,0 +1,54 @@
+﻿@model SmartParking.Models.ParkingLot
+
+<h2>Xóa bãi xe</h2>
+
+<h4>Bạn có chắc muốn xóa?</h4>
+
+<hr />
+
+<dl class="row">
+
+    <dt class="col-sm-3">
+        Tên
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.Name
+    </dd>
+
+    <dt class="col-sm-3">
+        Địa chỉ
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.Address
+    </dd>
+
+    <dt class="col-sm-3">
+        Giá / giờ
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.PricePerHour
+    </dd>
+
+</dl>
+
+<form asp-action="Delete">
+
+    <input type="hidden" asp-for="ParkingLotId" />
+
+    <button class="btn btn-danger">
+
+        Xóa
+
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+
+        Hủy
+
+    </a>
+
+</form>

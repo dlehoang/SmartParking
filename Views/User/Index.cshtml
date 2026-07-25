@@ -1,0 +1,38 @@
+﻿@model IEnumerable<SmartParking.Models.User>
+
+<h2>Danh sách người dùng</h2>
+
+<table class="table table-bordered table-striped">
+
+	<thead>
+
+		<tr>
+
+			<th>ID</th>
+
+			<th>Họ tên</th>
+
+			<th>Email</th>
+
+		</tr>
+
+	</thead>
+
+	<tbody>
+
+		@foreach (var item in Model)
+		{
+			<tr>
+
+				<td>@item.UserId</td>
+
+				<td>@item.FullName</td>
+
+				<td>@item.Email</td>
+
+			</tr>
+		}
+
+	</tbody>
+
+</table>

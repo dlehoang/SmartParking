@@ -1,0 +1,117 @@
+﻿@model SmartParking.Models.Booking
+
+@{
+    ViewData["Title"] = "Chi tiết đặt chỗ";
+}
+
+<div class="card shadow">
+
+    <div class="card-header bg-info text-white">
+
+        <h3>
+            <i class="bi bi-info-circle-fill"></i>
+            Chi tiết đặt chỗ
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered">
+
+            <tr>
+                <th width="220">Mã đặt chỗ</th>
+                <td>@Model.BookingId</td>
+            </tr>
+
+            <tr>
+                <th>Khách hàng</th>
+                <td>@Model.User?.FullName</td>
+            </tr>
+
+            <tr>
+                <th>Bãi đỗ xe</th>
+                <td>@Model.ParkingSlot?.ParkingLot?.Name</td>
+            </tr>
+
+            <tr>
+                <th>Vị trí</th>
+                <td>@Model.ParkingSlot?.SlotName</td>
+            </tr>
+
+            <tr>
+                <th>Thời gian bắt đầu</th>
+                <td>@Model.StartTime.ToString("dd/MM/yyyy HH:mm")</td>
+            </tr>
+
+            <tr>
+                <th>Thời gian kết thúc</th>
+                <td>@Model.EndTime.ToString("dd/MM/yyyy HH:mm")</td>
+            </tr>
+
+            <tr>
+                <th>Tổng tiền</th>
+                <td>
+                    <span class="badge bg-success fs-6">
+                        @Model.TotalPrice.ToString("N0") VNĐ
+                    </span>
+                </td>
+            </tr>
+
+            <tr>
+
+                <th>Trạng thái</th>
+
+                <td>
+
+                    @if (Model.Status == "Pending")
+                    {
+                        <span class="badge bg-warning text-dark">
+
+                            Đã đặt
+
+                        </span>
+                    }
+                    else if (Model.Status == "Paid")
+                    {
+                        <span class="badge bg-success">
+
+                            Đã thanh toán
+
+                        </span>
+                    }
+                    else if (Model.Status == "Cancelled")
+                    {
+                        <span class="badge bg-danger">
+
+                            Đã hủy
+
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">
+
+                            @Model.Status
+
+                        </span>
+                    }
+
+                </td>
+
+            </tr>
+
+        </table>
+
+        <a asp-action="Manage"
+           class="btn btn-secondary">
+
+            <i class="bi bi-arrow-left"></i>
+
+            Quay lại
+
+        </a>
+
+    </div>
+
+</div>

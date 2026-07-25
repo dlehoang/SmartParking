@@ -1,0 +1,353 @@
+﻿@model SmartParking.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Thống kê hệ thống";
+}
+
+<h2 class="mb-4">
+
+    <i class="bi bi-bar-chart-fill text-primary"></i>
+
+    Thống kê hệ thống Smart Parking
+
+</h2>
+
+<div class="row">
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card bg-primary text-white shadow">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-building display-5"></i>
+
+                <h5 class="mt-2">
+
+                    Bãi đỗ xe
+
+                </h5>
+
+                <h2>@Model.TotalParkingLots</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card bg-success text-white shadow">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-grid-3x3-gap-fill display-5"></i>
+
+                <h5 class="mt-2">
+
+                    Vị trí đỗ xe
+
+                </h5>
+
+                <h2>@Model.TotalParkingSlots</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card bg-warning shadow">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-check-circle-fill display-5"></i>
+
+                <h5 class="mt-2">
+
+                    Còn trống
+
+                </h5>
+
+                <h2>@Model.AvailableSlots</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card bg-danger text-white shadow">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-clock-fill display-5"></i>
+
+                <h5 class="mt-2">
+
+                    Đã đặt
+
+                </h5>
+
+                <h2>@Model.ReservedSlots</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row mt-3">
+
+    <div class="col-md-4 mb-3">
+
+        <div class="card shadow">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-calendar-check display-5 text-primary"></i>
+
+                <h5 class="mt-2">
+
+                    Lượt đặt chỗ
+
+                </h5>
+
+                <h2>@Model.TotalBookings</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-3">
+
+        <div class="card shadow">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-credit-card-fill display-5 text-success"></i>
+
+                <h5 class="mt-2">
+
+                    Thanh toán
+
+                </h5>
+
+                <h2>@Model.TotalPayments</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-3">
+
+        <div class="card bg-dark text-white shadow">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-cash-stack display-5"></i>
+
+                <h5 class="mt-2">
+
+                    Doanh thu
+
+                </h5>
+
+                <h2>
+
+                    @Model.TotalRevenue.ToString("N0") VNĐ
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr />
+
+<div class="row">
+
+    <div class="col-lg-8 mb-3">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-primary text-white">
+
+                <strong>
+
+                    Biểu đồ thống kê hệ thống
+
+                </strong>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="parkingChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4 mb-3">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-success text-white">
+
+                <strong>
+
+                    Tình trạng vị trí đỗ xe
+
+                </strong>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="slotChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+
+        const ctx = document.getElementById('parkingChart');
+
+        new Chart(ctx, {
+
+            type: 'bar',
+
+            data: {
+
+                labels: [
+
+                    'Bãi đỗ xe',
+
+                    'Vị trí',
+
+                    'Đặt chỗ',
+
+                    'Thanh toán'
+
+                ],
+
+                datasets: [{
+
+                    label: 'Số lượng',
+
+                    data: [
+
+        @Model.TotalParkingLots,
+
+        @Model.TotalParkingSlots,
+
+        @Model.TotalBookings,
+
+        @Model.TotalPayments
+
+                    ],
+
+                    backgroundColor: [
+
+                        '#0d6efd',
+
+                        '#198754',
+
+                        '#ffc107',
+
+                        '#dc3545'
+
+                    ]
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                plugins: {
+
+                    legend: {
+
+                        display: false
+
+                    }
+
+                }
+
+            }
+
+        });
+
+        const pie = document.getElementById('slotChart');
+
+        new Chart(pie, {
+
+            type: 'pie',
+
+            data: {
+
+                labels: [
+
+                    'Còn trống',
+
+                    'Đã đặt'
+
+                ],
+
+                datasets: [{
+
+                    data: [
+
+        @Model.AvailableSlots,
+
+        @Model.ReservedSlots
+
+                    ],
+
+                    backgroundColor: [
+
+                        '#198754',
+
+                        '#dc3545'
+
+                    ]
+
+                }]
+
+            }
+
+        });
+
+    </script>
+
+}

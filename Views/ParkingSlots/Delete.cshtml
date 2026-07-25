@@ -1,0 +1,43 @@
+﻿@model SmartParking.Models.ParkingSlot
+
+<h2>Xóa vị trí đỗ xe</h2>
+
+<p>Bạn có chắc chắn muốn xóa?</p>
+
+<table class="table">
+
+    <tr>
+        <th>Vị trí</th>
+        <td>@Model.SlotName</td>
+    </tr>
+
+    <tr>
+        <th>Trạng thái</th>
+        <td>@Model.Status</td>
+    </tr>
+
+    <tr>
+        <th>Bãi xe</th>
+        <td>@Model.ParkingLot?.Name</td>
+    </tr>
+
+</table>
+
+<form asp-action="Delete">
+
+    <input type="hidden" asp-for="SlotId" />
+
+    <button class="btn btn-danger">
+
+        Xóa
+
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+
+        Hủy
+
+    </a>
+
+</form>

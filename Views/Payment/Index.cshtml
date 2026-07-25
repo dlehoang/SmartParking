@@ -1,0 +1,45 @@
+﻿@model IEnumerable<SmartParking.Models.Payment>
+
+<h2>Quản lý Thanh toán</h2>
+
+<table class="table table-bordered table-striped">
+
+	<thead>
+
+		<tr>
+
+			<th>ID</th>
+			<th>Khách hàng</th>
+			<th>Bãi xe</th>
+			<th>Số tiền</th>
+			<th>Phương thức</th>
+			<th>Ngày thanh toán</th>
+
+		</tr>
+
+	</thead>
+
+	<tbody>
+
+		@foreach (var item in Model)
+		{
+			<tr>
+
+				<td>@item.PaymentId</td>
+
+				<td>@item.Booking?.User?.FullName</td>
+
+				<td>@item.Booking?.ParkingSlot?.ParkingLot?.Name</td>
+
+				<td>@item.Amount.ToString("N0") VNĐ</td>
+
+				<td>@item.Method</td>
+
+				<td>@item.PaymentDate</td>
+
+			</tr>
+		}
+
+	</tbody>
+
+</table>

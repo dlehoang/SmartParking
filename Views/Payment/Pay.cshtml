@@ -1,0 +1,46 @@
+﻿@model SmartParking.Models.Booking
+
+<h2>Thanh toán</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Bãi xe</th>
+        <td>@Model.ParkingSlot?.ParkingLot?.Name</td>
+    </tr>
+
+    <tr>
+        <th>Vị trí</th>
+        <td>@Model.ParkingSlot?.SlotName</td>
+    </tr>
+
+    <tr>
+        <th>Bắt đầu</th>
+        <td>@Model.StartTime</td>
+    </tr>
+
+    <tr>
+        <th>Kết thúc</th>
+        <td>@Model.EndTime</td>
+    </tr>
+
+    <tr>
+        <th>Tổng tiền</th>
+        <td>@Model.TotalPrice.ToString("N0") VNĐ</td>
+    </tr>
+
+</table>
+
+<form asp-action="ConfirmPayment" method="post">
+
+    <input type="hidden"
+           name="bookingId"
+           value="@Model.BookingId" />
+
+    <button class="btn btn-success">
+
+        Thanh toán
+
+    </button>
+
+</form>
